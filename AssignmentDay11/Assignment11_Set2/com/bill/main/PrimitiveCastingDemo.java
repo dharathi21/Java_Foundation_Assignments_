@@ -9,7 +9,7 @@ public class PrimitiveCastingDemo {
         System.out.println("   PRIMITIVE CASTING DEMO");
         System.out.println("================================");
 
-        // 1. Integer division issue
+      
         int units = 250;
         int days = 30;
 
@@ -24,7 +24,6 @@ public class PrimitiveCastingDemo {
         System.out.println("Correct Average: " + correctAverage);
 
 
-        // 2. Integer overflow issue
         int consumption = 50000;
         int rate = 50000;
 
@@ -38,8 +37,6 @@ public class PrimitiveCastingDemo {
 
         System.out.println("Correct Bill: " + correctBill);
 
-
-        // 3. Double to int casting issue
         double electricityBill = 1250.75;
 
         int wrongAmount = (int) electricityBill;
