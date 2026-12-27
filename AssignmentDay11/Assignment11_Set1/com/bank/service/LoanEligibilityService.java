@@ -1,59 +1,112 @@
 package com.bank.service;
-
+import java.lang.Integer;
 import com.bank.entity.Applicant;
 
 public class LoanEligibilityService {
 
-    public void checkEligibility(Applicant applicant) {
+    public boolean checkEligibility(Applicant applicant) {
+
+
         if (applicant.getAge() >= 21 && applicant.getAge() <= 60) {
 
-            System.out.println("Age: Eligible");
 
-            double ratio = (applicant.getEmi() / applicant.getIncome()) * 100;
+            if (applicant.getIncome() > 0 &&
+                    (applicant.getEmi() / applicant.getIncome()) * 100 <= 50) {
 
-            if (ratio <= 50) {
 
-                System.out.println("Income-to-EMI Ratio: Eligible");
-                if (applicant.getCreditScore() >= 750) {
-                    System.out.println("Credit Score: Excellent");
+                if (applicant.getCreditScore() >= 650) {
 
-                } else if (applicant.getCreditScore() >= 650) {
-                    System.out.println("Credit Score: Good");
 
-                } else {
-                    System.out.println("Credit Score: Rejected");
-                    System.out.println("Final Decision: Loan Rejected");
-                    return;
-                }
-                if (applicant.getEmploymentType().equalsIgnoreCase("Salaried")
-                        || applicant.getEmploymentType().equalsIgnoreCase("Self-employed")) {
+                    if (applicant.getEmploymentType().equalsIgnoreCase("Salaried")
+                            || applicant.getEmploymentType().equalsIgnoreCase("Self-employed")) {
 
-                    System.out.println("Employment Type: Eligible");
 
-                    if (applicant.getExistingLoans() <= 2) {
+                        if (applicant.getExistingLoans() <= 2) {
 
-                        System.out.println("Existing Loans: Eligible");
 
-                        System.out.println("Final Decision: Loan Approved");
-
-                    } else {
-                        System.out.println("Existing Loans: Exceeds Limit");
-                        System.out.println("Final Decision: Loan Rejected");
+                            return true;
+                        }
                     }
-
-                } else {
-                    System.out.println("Employment Type: Not Eligible");
-                    System.out.println("Final Decision: Loan Rejected");
                 }
+            }
+        }
 
-            } else {
-                System.out.println("Income-to-EMI Ratio: Too High");
-                System.out.println("Final Decision: Loan Rejected");
+        return false;
+    }
+
+    public void calculateLoanDetails(int creditScore) {
+
+        var result = switch ((Object)creditScore) {
+
+            case Integer score when score >= 750 ->
+                    "Premium Loan - Interest Rate: 8.5%";
+
+            case Integer score when score >= 700 ->
+                    "Standard Loan - Interest Rate: 9.5%";
+
+            case Integer score when score >= 650 ->
+                    "Basic Loan - Interest Rate: 11%";
+
+            default ->
+                    "Not Eligible - No Loan Product Available";
+        };
+
+        System.out.println("Loan Product: " + result);
+    }
+
+    public void printDecisionTable(Applicant[] applicants) {
+
+        System.out.println("\n========== LOAN DECISION TABLE ==========");
+
+        System.out.printf("%-12s %-8s %-12s %-10s %-15s%n",
+                "Name", "Age", "Income", "Score", "Decision");
+
+        System.out.println("----------------------------------------------------------");
+
+        for (var applicant : applicants) {
+
+            if (applicant == null) {
+                System.out.printf("%-12s %-8s %-12s %-10s %-15s%n",
+                        "Unknown", "-", "-", "-", "Invalid Record");
+                continue;
             }
 
-        } else {
-            System.out.println("Age: Not Eligible");
-            System.out.println("Final Decision: Loan Rejected");
+            String decision;
+
+            if (applicant.getAge() < 0) {
+
+                decision = "Invalid Age";
+
+            }
+            else if (applicant.getIncome() <= 0) {
+
+                decision = "Invalid Income";
+
+            }
+            else if (applicant.getCreditScore() < 300 ||
+                    applicant.getCreditScore() > 850) {
+
+                decision = "Invalid Score";
+
+            }
+            else if (checkEligibility(applicant)) {
+
+                decision = "Approved";
+
+            }
+            else {
+
+                decision = "Rejected";
+            }
+
+            System.out.printf("%-12s %-8d %-12.2f %-10d %-15s%n",
+                    applicant.getName(),
+                    applicant.getAge(),
+                    applicant.getIncome(),
+                    applicant.getCreditScore(),
+                    decision);
         }
+
+        System.out.println("==========================================================");
     }
 }
