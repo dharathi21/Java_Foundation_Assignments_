@@ -3,7 +3,7 @@ package com.bill.service;
 
 public class Billingservice {
 
-    // Question 1: Calculate electricity bill using four slabs
+    
     public double calculateBill(int units) {
 
         double bill = 0;
@@ -33,7 +33,7 @@ public class Billingservice {
         return bill;
     }
 
-    // Question 2: Consumer category using switch expression
+
     public double calculateFixedCharge(String category) {
 
         if (category == null) {
@@ -54,7 +54,6 @@ public class Billingservice {
         return fixedCharge;
     }
 
-    // Question 3: Calculate surcharge and rebate
     public double calculateFinalBill(
             double energyCharge,
             double fixedCharge,
@@ -74,15 +73,12 @@ public class Billingservice {
             rebate = subtotal * 0.02;
         }
 
-        // Operator precedence:
-        // Parentheses are evaluated first.
-        // Multiplication is evaluated before addition and subtraction.
         var finalBill = subtotal + surcharge - rebate;
 
         return finalBill;
     }
 
-    // Display surcharge and rebate separately
+
     public double calculateSurcharge(double subtotal, boolean latePayment) {
 
         return latePayment ? subtotal * 0.05 : 0.0;
